@@ -39,4 +39,12 @@
       "storage": "sqlite"
     }
   }
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return jsonResponse(404, { error: 'Not found.' });
+  },
+};
+
 }
